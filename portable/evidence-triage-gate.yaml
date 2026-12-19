@@ -1,0 +1,25 @@
+name: evidence-triage-gate
+steps:
+  - name: count_findings
+    action: data.pick
+    with:
+      key: newCount
+      json: '{"baseline":"B-01","current":"C-01","newCount":1,"continuing":1}'
+  - name: format_brief
+    depends: [count_findings]
+    action: template.render
+    with:
+      text: 'Compare {{ .input.baseline }} -> {{ .input.current }}: {{ .input.newCount }} new, {{ .input.continuing }} continuing'
+      json: '{"baseline":"B-01","current":"C-01","newCount":1,"continuing":1}'
+  - name: reviewer_signoff
+    depends: [format_brief]
+    action: human.task
+    with: {message: 'Confirm offline finding triage before recording release note'}
+  - name: write_triage
+    depends: [reviewer_signoff]
+    action: artifact.write
+    with: {key: triage_decision, value: 'reviewed-offline'}
+  - name: log_complete
+    depends: [write_triage]
+    action: log.write
+    with: {message: 'Offline evidence triage recorded'}

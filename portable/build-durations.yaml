@@ -1,0 +1,13 @@
+name: build-durations
+steps:
+  - name: minimum
+    executor: jq
+    command: '.items | min'
+    script: |
+      {"items":[31,30,58,32,34]}
+  - name: maximum
+    depends: [minimum]
+    executor: jq
+    command: '.items | max'
+    script: |
+      {"items":[31,30,58,32,34]}
