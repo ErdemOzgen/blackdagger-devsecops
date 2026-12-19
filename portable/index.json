@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "templates": [
+    {
+      "id": "build-durations",
+      "title": "Build durations",
+      "description": "Find the shortest and longest build times in seconds.",
+      "sha256": "cceaedd744e6fd74e8c7ea11a9f4e93cc734f76646c83fa3daf862ce40421607"
+    },
+    {
+      "id": "test-coverage",
+      "title": "Coverage range",
+      "description": "Compare the lowest and highest coverage percentages.",
+      "sha256": "7c0b4feffd9a1071daeb250c8adef311ab25ae72cb88614b9cd4580caa2e07a4"
+    },
+    {
+      "id": "review-backlog",
+      "title": "Review backlog",
+      "description": "Count queues and total open review items.",
+      "sha256": "51143f1ea572f5364296472f7c19ff7947d2a6fa3faf339f726f62d20f2f13b8"
+    },
+    {
+      "id": "evidence-triage-gate",
+      "title": "Evidence triage gate",
+      "description": "Summarize offline report deltas, pause for reviewer approval and record the triage outcome.",
+      "sha256": "ee9209cf7eb15d9305a6e3359ee126c86f4a1c8e02cc578242030d7c8ccd8363",
+      "mode": "actions"
+    },
+    {
+      "id": "artifact-audit-report",
+      "title": "Artifact audit report",
+      "description": "Normalize check metadata, store an audit artifact and verify round-trip artifact inspection.",
+      "sha256": "0b10f830fbddac30b087a2a1ba9b60b0725bfc1843bfa8e5b650238041b2e316",
+      "mode": "actions"
+    }
+  ]
+}

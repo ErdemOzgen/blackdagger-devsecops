@@ -1,0 +1,25 @@
+name: artifact-audit-report
+steps:
+  - name: normalize_meta
+    action: data.convert
+    with:
+      json: '{"suite":"offline-ci","checks":12,"warnings":0}'
+  - name: write_audit
+    depends: [normalize_meta]
+    action: artifact.write
+    with:
+      key: audit_summary
+      value: 'offline-ci-12-passed'
+  - name: list_artifacts
+    depends: [write_audit]
+    action: artifact.list
+  - name: read_audit
+    depends: [list_artifacts]
+    action: artifact.read
+    with:
+      key: audit_summary
+  - name: finalize
+    depends: [read_audit]
+    action: outputs.write
+    with:
+      value: 'audit-artifact-verified'

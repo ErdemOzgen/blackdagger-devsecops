@@ -1,43 +1,32 @@
 <p align="center">
-  <img src="./assets/images/yamls.png" width="300" alt="yamls-logo">
-  <img src="./assets/images/blackdagger.png" width="300" alt="blackdagger-logo">
+  <img src="./assets/images/blackdagger.png" width="146" alt="BlackDagger">
 </p>
 
-# Blackdagger DevSecOps YAML Files
-This repository consists of YAML files that are created to be used in [Blackdagger](https://github.com/ErdemOzgen/blackdagger) tool.
-With these YAML files, we aim to provide you a quick start to perform common DevSecOps tasks, show you the format and mechanisms of Blackdagger YAML files and give you inspiration and ideas to modify these files or create new ones for your DevSecOps needs. You can find the descriptions of each step in the YAML files. 
+# BlackDagger · DevSecOps Workflows
 
+The [portable index](portable/index.json) provides **5 reviewed, offline examples** for **BlackDagger v3** (3 cross-edition `jq` calculation templates and 2 multi-action portable templates).
 
-# Blackdagger: Cyber Workflow Automation Framework
-Blackdagger is a single binary tool that is capable of managing and automating complex workflows for various purposes. To improve the experience of users while using Blackdagger, various repositories that contains tested YAML files for complex workflows, easy-to-setup infrastructure for CART and DevSecOps purposes are suggested by the team. With major additions to these repositories, everything that makes Blackdagger better is collected under a framework called Blackdagger: Cyber Workflow Automation Framework.
+## What's New in v3
 
-The framework consist of 5 components:
+- Added **Evidence triage gate** (`data.pick`, `template.render`, `human.task` sign-off with decision note, `artifact.write`, `log.write`) and **Artifact audit report** (`data.convert`, `artifact.write`, `artifact.list`, `artifact.read`, `outputs.write`).
+- Completed static Classic and Portable compatibility analysis for all **10 historical YAML files** in [ARCHIVE.md](ARCHIVE.md) without executing or modifying any legacy file (`10/10` Classic static parse valid, `0/10` Portable valid).
 
-- [**Blackdagger:**](https://github.com/ErdemOzgen/blackdagger) Core of the framework for orchestrating the components and workflows
-- [**Blackcart:**](https://github.com/ErdemOzgen/blackcart) A specialized Docker container optimized for Continuous Automated Red Teaming (CART) and DevSecOps pipeline tasks.
-- **Blackdagger YAMLs (this repository):** Pre-tested [example](https://github.com/ErdemOzgen/blackdagger-default) workflows, demonstrating real-world [DevSecOps](https://github.com/ErdemOzgen/blackdagger-devsecops) and [CART](https://github.com/ErdemOzgen/blackdagger-cart) use-cases, facilitating quick adoption and adaptation.
-- [**Blackdagger Github Infra :**](https://github.com/ErdemOzgen/blackdagger-github-infra) A suite of advanced workflows utilizing GitHub Actions infrastructure for enhanced defense evasion techniques, scalability, and performance.
-- [**Blackdagger Web Kit :**](https://github.com/ErdemOzgen/blackdagger-web-kit) A browser extension integrating all core functionalities, enabling direct interaction and execution of Blackdagger workflows from within the browser.
+## Portable templates
 
-<p align="center">
-  <img src="https://github.com/ErdemOzgen/blackdagger/blob/main/assets/images/framework_diagram.png" width="500" alt="framework-diagram">
-</p>
+| Example | Mode | What it demonstrates |
+| --- | --- | --- |
+| [Build durations](portable/build-durations.yaml) | Cross-edition (`jq`) | Find the shortest and longest build times in seconds. |
+| [Coverage range](portable/test-coverage.yaml) | Cross-edition (`jq`) | Compare the lowest and highest coverage percentages. |
+| [Review backlog](portable/review-backlog.yaml) | Cross-edition (`jq`) | Count queues and total open review items. |
+| [Evidence triage gate](portable/evidence-triage-gate.yaml) | Portable actions | Format an offline finding summary, pause for human sign-off, and write a triage artifact. |
+| [Artifact audit report](portable/artifact-audit-report.yaml) | Portable actions | Normalize CI metadata, archive, list, read back, and finalize an audit summary. |
 
-Each component is compatible with each other to run on **any environment, for any case and as easy, fast and effective as possible.** The framework also enables adding, removing or modifying components to add extra features for new purposes.
+## Try a copy
 
+Open **Library** in BlackDagger, select an example, and choose **Use template**. Validate the graph in the **Editor** and select **Start**. Compare **Masked output** with the [expected results](../../blackdagger/docs/source/components/workflow-collections.rst). Each copied workflow receives its own ID and version history independent of future library updates.
 
-# Features Provided With These YAMLs
-- Setting up an environment for running various DevSecOps tools
-- Installing DevSecOps tools for various purposes
-- Example DevSecOps workflows for different kinds of projects
+## Maintain the collection
 
-We will frequently update these YAMLs with support for more kinds of projects and more tools. Stay tuned!
+Keep the template ID, filename, version 1 `portable/index.json`, and SHA-256 digest synchronized. From the shared workspace root, run `python3 -B blackdagger/acceptance/library.py` to verify all 15 templates against BlackDagger's embedded library. Review the [authoring guide](../../blackdagger/docs/source/components/blackdagger-yamls.rst) before contributing changes.
 
-# Contributing
-- If you encounter with a problem while using these YAML files
-- If you think there should be a YAML file for a DevSecOps task
-- If you have a comment or idea about DevSecOps YAMLs
-
-Please do not hesitate to contact us, open an issue or a pull request. We welcome any and all contributions!
-
-
+The [historical inventory](ARCHIVE.md) catalogs all 10 untouched top-level legacy files with SHA-256 digests and static compatibility findings. Keep legacy files separate from active Portable workflow directories.

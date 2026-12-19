@@ -1,0 +1,19 @@
+name: test-coverage
+steps:
+  - name: count
+    executor: jq
+    command: '.items | length'
+    script: |
+      {"items":[90,87,92,96,98]}
+  - name: minimum
+    depends: [count]
+    executor: jq
+    command: '.items | min'
+    script: |
+      {"items":[90,87,92,96,98]}
+  - name: maximum
+    depends: [minimum]
+    executor: jq
+    command: '.items | max'
+    script: |
+      {"items":[90,87,92,96,98]}
