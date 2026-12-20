@@ -1,32 +1,43 @@
 <p align="center">
-  <img src="./assets/images/blackdagger.png" width="146" alt="BlackDagger">
+  <img src="./assets/images/blackdagger.png" width="140" alt="BlackDagger">
 </p>
 
-# BlackDagger · DevSecOps Workflows
+<h1 align="center">BlackDagger · DevSecOps Workflows</h1>
 
-The [portable index](portable/index.json) provides **5 reviewed, offline examples** for **BlackDagger v3** (3 cross-edition `jq` calculation templates and 2 multi-action portable templates).
+<p align="center">
+  Five verified, offline-ready engineering quality and evidence-triage templates bundled directly into <strong>BlackDagger v3</strong> (<code>3.0.0-local</code>), plus a tamper-evident audit archive of 10 legacy YAML definitions.
+</p>
 
-## What's New in v3
+---
 
-- Added **Evidence triage gate** (`data.pick`, `template.render`, `human.task` sign-off with decision note, `artifact.write`, `log.write`) and **Artifact audit report** (`data.convert`, `artifact.write`, `artifact.list`, `artifact.read`, `outputs.write`).
-- Completed static Classic and Portable compatibility analysis for all **10 historical YAML files** in [ARCHIVE.md](ARCHIVE.md) without executing or modifying any legacy file (`10/10` Classic static parse valid, `0/10` Portable valid).
+## Included Templates ([portable/index.json](portable/index.json))
 
-## Portable templates
-
-| Example | Mode | What it demonstrates |
+| Template | Engine | What it demonstrates |
 | --- | --- | --- |
 | [Build durations](portable/build-durations.yaml) | Cross-edition (`jq`) | Find the shortest and longest build times in seconds. |
-| [Coverage range](portable/test-coverage.yaml) | Cross-edition (`jq`) | Compare the lowest and highest coverage percentages. |
-| [Review backlog](portable/review-backlog.yaml) | Cross-edition (`jq`) | Count queues and total open review items. |
-| [Evidence triage gate](portable/evidence-triage-gate.yaml) | Portable actions | Format an offline finding summary, pause for human sign-off, and write a triage artifact. |
-| [Artifact audit report](portable/artifact-audit-report.yaml) | Portable actions | Normalize CI metadata, archive, list, read back, and finalize an audit summary. |
+| [Coverage range](portable/test-coverage.yaml) | Cross-edition (`jq`) | Measure sample count plus lowest and highest test coverage percentages. |
+| [Review backlog](portable/review-backlog.yaml) | Cross-edition (`jq`) | Summarize review queues, total open items, and peak queue depth. |
+| [Evidence triage gate](portable/evidence-triage-gate.yaml) | Portable actions | Format a finding delta, pause for reviewer sign-off with decision notes, and record a triage artifact. |
+| [Artifact audit report](portable/artifact-audit-report.yaml) | Portable actions | Normalize CI metadata, store, list, read back, and finalize an offline audit summary. |
 
-## Try a copy
+## Try Any Template in Seconds
 
-Open **Library** in BlackDagger, select an example, and choose **Use template**. Validate the graph in the **Editor** and select **Start**. Compare **Masked output** with the [expected results](../../blackdagger/docs/source/components/workflow-collections.rst). Each copied workflow receives its own ID and version history independent of future library updates.
+1. Start BlackDagger with `./bin/blackdagger start-all`.
+2. Open **Library**, pick a template, and click **Use template**.
+3. Validate the graph in **Editor**, click **Start**, and compare **Masked output** against the [documented expected results](../../blackdagger/docs/source/components/workflow-collections.rst).
 
-## Maintain the collection
+Every copied workflow gets its own stable ID and 20-revision version history, independent of future library updates.
 
-Keep the template ID, filename, version 1 `portable/index.json`, and SHA-256 digest synchronized. From the shared workspace root, run `python3 -B blackdagger/acceptance/library.py` to verify all 15 templates against BlackDagger's embedded library. Review the [authoring guide](../../blackdagger/docs/source/components/blackdagger-yamls.rst) before contributing changes.
+## Maintaining This Collection
 
-The [historical inventory](ARCHIVE.md) catalogs all 10 untouched top-level legacy files with SHA-256 digests and static compatibility findings. Keep legacy files separate from active Portable workflow directories.
+Keep each template's ID, filename, `portable/index.json`, and SHA-256 digest in sync, then verify all 15 workspace templates from the shared parent directory:
+
+```sh
+python3 -B blackdagger/acceptance/library.py
+```
+
+Read the [workflow authoring guide](../../blackdagger/docs/source/components/blackdagger-yamls.rst) before adding or modifying templates.
+
+## Legacy Archive ([ARCHIVE.md](ARCHIVE.md))
+
+All **10 historical top-level YAML files** remain untouched and excluded from Portable execution. Each file is indexed with its SHA-256 digest and static compatibility check (`10/10` Classic static parse valid, `0/10` Portable valid).
