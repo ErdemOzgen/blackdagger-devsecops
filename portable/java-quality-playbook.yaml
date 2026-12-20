@@ -1,0 +1,29 @@
+name: java-quality-playbook
+steps:
+  - name: normalize_maven
+    action: data.convert
+    with:
+      json: '{"project":"service-core","tool":"maven","critical":0,"coverage":91}'
+  - name: pick_project
+    depends: [normalize_maven]
+    action: data.pick
+    with:
+      key: project
+      json: '{"project":"service-core","tool":"maven","critical":0,"coverage":91}'
+  - name: render_java_brief
+    depends: [pick_project]
+    action: template.render
+    with:
+      text: "Java {{ .input.project }} ({{ .input.tool }}): critical={{ .input.critical }}, coverage={{ .input.coverage }}%"
+      json: '{"project":"service-core","tool":"maven","critical":0,"coverage":91}'
+  - name: write_report
+    depends: [render_java_brief]
+    action: artifact.write
+    with:
+      key: java_quality_report
+      value: "java-service-core-pass"
+  - name: read_report
+    depends: [write_report]
+    action: artifact.read
+    with:
+      key: java_quality_report

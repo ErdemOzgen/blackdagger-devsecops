@@ -1,0 +1,29 @@
+name: python-quality-playbook
+steps:
+  - name: pick_suite
+    action: data.pick
+    with:
+      key: suite
+      json: '{"suite":"python-bandit-sca","critical":0,"warnings":2}'
+  - name: normalize_py
+    depends: [pick_suite]
+    action: data.convert
+    with:
+      json: '{"suite":"python-bandit-sca","critical":0,"warnings":2}'
+  - name: render_py_summary
+    depends: [normalize_py]
+    action: template.render
+    with:
+      text: "Python {{ .input.suite }}: critical={{ .input.critical }}, warnings={{ .input.warnings }}"
+      json: '{"suite":"python-bandit-sca","critical":0,"warnings":2}'
+  - name: reviewer_approval
+    depends: [render_py_summary]
+    action: human.task
+    with:
+      message: "Review Python warning count and approve gate"
+  - name: save_decision
+    depends: [reviewer_approval]
+    action: artifact.write
+    with:
+      key: python_gate_decision
+      value: "python-gate-approved"

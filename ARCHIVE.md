@@ -1,10 +1,10 @@
 # DevSecOps historical inventory
 
-The following 10 files are retained unchanged for source history. Each file was inspected statically with both the Classic parser (`internal/dag.LoadWithoutEval`, no expansion or execution) and the Portable validator (`management validate`). No legacy workflow was executed or activated. For offline workflows, choose one of the [maintained portable examples](README.md).
+The following 10 legacy Classic files are archived unchanged under `legacy-archive/` for source history. Each file was inspected statically with both the Classic parser (`internal/dag.LoadWithoutEval`, no expansion or execution) and the Portable validator (`blackdagger validate`). No legacy workflow was executed or activated. For v3-compatible offline Go, Java, JS, Python, and SCA/SAST triage playbooks, choose one of the [maintained portable examples](README.md).
 
-Summary: **10 of 10** parse cleanly in Classic (`command` and `subworkflow` executors); **0 of 10** validate in Portable (7 `YAML:document`, 3 `FIELD:name`). All 10 require host package managers, Docker, or external SAST/SCA scanner binaries and remain **excluded** from the offline Portable catalog.
+Summary: **10 of 10** parse cleanly in Classic (`command` and `subworkflow` executors); **0 of 10** validate in Portable (7 `YAML:document`, 3 `FIELD:name`). All 10 require host package managers, Docker, or external scanner binaries; offline Portable v3 quality-gate equivalents now ship under `portable/`.
 
-| Top-level file | SHA-256 | Steps | Classic static | Portable static | Compatibility & security decision |
+| Archived file (`legacy-archive/`) | SHA-256 | Steps | Classic static | Portable static | Compatibility & security decision |
 | --- | --- | ---: | --- | --- | --- |
 | `devsecops-1-env-setup-arch.yaml` | `9611a3975b5e001d7af0c41128d627b93116a76c93e2e96a03d9b7ec7d6c9741` | 5 | Valid (`command`) | Rejected (`FIELD:name`) | Excluded · Classic host provisioning (`pacman`, Docker, toolchains); missing `name:` |
 | `devsecops-1-environment-setup.yaml` | `6039e20af3cfeb43b683412e550518db0c8cb4e43a1c1aedbb21987268a7e8e2` | 5 | Valid (`command`) | Rejected (`FIELD:name`) | Excluded · Classic host provisioning (`apt`, `curl`, Docker); missing `name:` |

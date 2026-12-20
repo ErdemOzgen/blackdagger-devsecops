@@ -32,6 +32,41 @@
       "description": "Normalize check metadata, store an audit artifact and verify round-trip artifact inspection.",
       "sha256": "0b10f830fbddac30b087a2a1ba9b60b0725bfc1843bfa8e5b650238041b2e316",
       "mode": "actions"
+    },
+    {
+      "id": "go-quality-playbook",
+      "title": "Go quality playbook",
+      "description": "Evaluate offline Go static-check and SBOM counts, pause for release sign-off and archive the gate artifact.",
+      "mode": "actions",
+      "sha256": "18bc8e19cf26fd1c65f2e2c99e0d7566f7ff4075ad37ab8ecb19b9f95bfad5da"
+    },
+    {
+      "id": "java-quality-playbook",
+      "title": "Java quality playbook",
+      "description": "Normalize offline Maven/Java quality metrics, extract gate status, render a report and verify the artifact.",
+      "mode": "actions",
+      "sha256": "ae32b1df61f60340c1979153c840b1f0b6c6a6370ec2b22e7e8c778f66ac1c1f"
+    },
+    {
+      "id": "js-quality-playbook",
+      "title": "JS quality playbook",
+      "description": "Count offline JavaScript audit checks, save gate state, log via custom wrapper and write summary output.",
+      "mode": "actions",
+      "sha256": "338378f0f7435ba2069ab7f8d0e4e4308a200d1da45cc8eac632468bdab8f1a4"
+    },
+    {
+      "id": "python-quality-playbook",
+      "title": "Python quality playbook",
+      "description": "Extract offline Python SAST/lint counts, normalize metadata, pause for reviewer approval and archive the decision.",
+      "mode": "actions",
+      "sha256": "25adf905a23365b045151406f0a2ebc2869d0d2bfd0af414794c1b94e5c4ee97"
+    },
+    {
+      "id": "sca-sast-gate-report",
+      "title": "SCA & SAST gate report",
+      "description": "Combine offline SCA and SAST finding totals, render a consolidated gate report and verify stored artifacts.",
+      "mode": "actions",
+      "sha256": "088ad641d2dd84fe621ac93b29dbbd80c76c8c32a43596ba09bba7eca49122bc"
     }
   ]
 }

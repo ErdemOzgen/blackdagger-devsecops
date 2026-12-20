@@ -1,0 +1,34 @@
+name: js-quality-playbook
+actions:
+  quality.note:
+    input_schema:
+      type: object
+      additionalProperties: false
+      required: [suite]
+      properties:
+        suite: {type: string}
+    template:
+      action: log.write
+      with: {message: "Quality suite {{ .input.suite }} passed offline gate"}
+steps:
+  - name: count_checks
+    action: jq.filter
+    with:
+      expression: ".items | length"
+      json: '{"items":[1,2,3,4,5]}'
+  - name: record_gate
+    depends: [count_checks]
+    action: state.set
+    with:
+      key: js_gate_status
+      value: "5-checks-green"
+  - name: log_suite
+    depends: [record_gate]
+    action: quality.note
+    with:
+      suite: "javascript-sca-lint"
+  - name: emit_result
+    depends: [log_suite]
+    action: outputs.write
+    with:
+      value: "js-playbook-verified"

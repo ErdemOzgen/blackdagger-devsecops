@@ -1,0 +1,29 @@
+name: go-quality-playbook
+steps:
+  - name: count_findings
+    action: jq.filter
+    with:
+      expression: ".items | add"
+      json: '{"items":[0,1,0]}'
+  - name: pick_module
+    action: data.pick
+    with:
+      key: module
+      json: '{"module":"blackdagger","go":"1.27.5","high":0,"medium":1}'
+  - name: render_report
+    depends: [count_findings, pick_module]
+    action: template.render
+    with:
+      text: "Go playbook {{ .input.module }} (go{{ .input.go }}): high={{ .input.high }}, medium={{ .input.medium }}"
+      json: '{"module":"blackdagger","go":"1.27.5","high":0,"medium":1}'
+  - name: approve_gate
+    depends: [render_report]
+    action: human.task
+    with:
+      message: "Approve Go quality gate summary"
+  - name: archive_gate
+    depends: [approve_gate]
+    action: artifact.write
+    with:
+      key: go_quality_gate
+      value: "go-gate-passed"

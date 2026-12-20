@@ -1,0 +1,27 @@
+name: sca-sast-gate-report
+steps:
+  - name: total_issues
+    action: jq.filter
+    with:
+      expression: ".items | add"
+      json: '{"items":[0,1,2]}'
+  - name: render_gate
+    depends: [total_issues]
+    action: template.render
+    with:
+      text: "Consolidated {{ .input.gate }} gate: {{ .input.total }} non-blocking findings"
+      json: '{"gate":"SCA+SAST","total":3}'
+  - name: write_gate_report
+    depends: [render_gate]
+    action: artifact.write
+    with:
+      key: sca_sast_gate
+      value: "sca-sast-gate-pass"
+  - name: list_gate_artifacts
+    depends: [write_gate_report]
+    action: artifact.list
+  - name: log_gate
+    depends: [list_gate_artifacts]
+    action: log.write
+    with:
+      message: "Consolidated SCA & SAST offline report archived"
